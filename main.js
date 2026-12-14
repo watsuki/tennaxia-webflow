@@ -13,6 +13,16 @@
 const MODULES = [
   // --- Toutes les pages (Nav, Footer) ---
   {
+    name: 'navScroll',
+    selector: '.nav_wrap',
+    load: () => import('./modules/navScroll.js'),
+  },
+  {
+    name: 'navDropdowns',
+    selector: '.nav_dropdown',
+    load: () => import('./modules/navDropdowns.js'),
+  },
+  {
     name: 'announcementBar',
     selector: '#announcementBar',
     load: () => import('./modules/announcementBar.js'),

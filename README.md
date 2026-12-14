@@ -9,6 +9,8 @@ le projet actforsport).
 ```
 main.js                   point d'entrée, liste MODULES { name, selector, load }
 modules/
+  navScroll.js            .nav_wrap en is-active au scroll
+  navDropdowns.js         fermeture des dropdowns de la nav (overlay + Échap)
   announcementBar.js      bannière d'annonces de la Nav (#announcementBar)
   footerSlider.js         slider du footer (.footer_swiper)
   tabsRotation.js         tuiles Data Flow (.data_wrap) et Carbon (.carbon_wrap)
@@ -68,7 +70,9 @@ initialisation, mais autant nettoyer).
 
 | Module | Ancien code dans Webflow |
 |---|---|
-| announcementBar | embed de la Nav (`new Swiper('.swiper-announcement'…)`) |
+| navScroll | embed de la Nav : script `navWrap.classList.add('is-active')` au scroll |
+| navDropdowns | embed de la Nav : script de fermeture des dropdowns (overlay + Échap) |
+| announcementBar | embed de la Nav : bloc `new Swiper('.swiper-announcement'…)` + la ligne qui recharge `swiper-bundle.min.js` (doublon du footer des Site settings) |
 | footerSlider | embed du Footer (`new Swiper('.footer_swiper'…)`) |
 | tabsRotation | `.hidden-script` des sections `.data_wrap` (Home, Ortec) et `.carbon_wrap` (12 pages produit) |
 | carbonMobileImages | embed « Duplication des images desktop vers mobile » (pages produit) |
@@ -80,9 +84,9 @@ initialisation, mais autant nettoyer).
 | pixelReveal | les deux embeds Earth et Quote (Why Tennaxia) |
 | clickDrag | embed `#clickanddrag` (Why Tennaxia + études de cas, 7 pages) |
 
-Restent hors repo pour l'instant (Site settings / Nav) : nav `is-active` au
-scroll, fermeture des dropdowns (overlay + Échap), sélecteur de langue,
-modale de connexion, formulaires HubSpot, analytics.
+Le bloc `<style>` de l'embed Nav reste dans Webflow. Restent hors repo pour
+l'instant : sélecteur de langue (embed `.hide`), modale de connexion,
+formulaires HubSpot, analytics.
 
 ## Points relevés pendant la migration
 

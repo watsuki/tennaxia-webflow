@@ -13,6 +13,8 @@
 const DESKTOP_QUERY = '(min-width: 768px)';
 const ROTATION_DELAY = 5000;
 
+console.log('test')
+
 // Une entrée par type de section. Les sélecteurs sont cherchés DANS la section.
 const SECTIONS = [
   {
