@@ -1,0 +1,10 @@
+{
+  "name": "tennaxia-webflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scripts custom du site Webflow Tennaxia (main.js + modules)",
+  "type": "module",
+  "scripts": {
+    "dev": "npx http-server . -p 3000 --cors -c-1"
+  }
+}

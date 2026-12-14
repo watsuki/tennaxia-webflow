@@ -1,0 +1,30 @@
+<!--
+  À coller dans Webflow : Site settings > Custom code > Footer code
+  (une seule fois, pour tout le site).
+
+  - En ligne : charge main.js depuis jsDelivr, version taguée.
+  - En local : ajoute ?dev=1 à l'URL d'une page (sur le .webflow.io ou le domaine)
+    pour charger http://localhost:3000/main.js. Le choix est mémorisé.
+    ?dev=0 pour revenir à la version en ligne.
+
+  Pré-requis : GSAP + ScrollTrigger activés dans Site settings > GSAP,
+  et Swiper chargé dans le footer du site (une seule fois).
+  Changer la version après @ à chaque release.
+-->
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.has('dev')) localStorage.setItem('tnx-dev', params.get('dev'));
+  var isDev = localStorage.getItem('tnx-dev') === '1';
+
+  var src = isDev
+    ? 'http://localhost:3000/main.js'
+    : 'https://cdn.jsdelivr.net/gh/watsuki/tennaxia-webflow@v1.0.0/main.js';
+
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = src;
+  if (isDev) console.info('[tennaxia] mode dev : ' + src);
+  document.body.appendChild(s);
+})();
+</script>
